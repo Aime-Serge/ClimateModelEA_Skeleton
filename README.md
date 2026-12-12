@@ -82,6 +82,8 @@ pip install -r requirements.txt
   1. Ensure `data/` contains the cleaned CSVs: `temperature.csv`, `rainfall.csv`, `emissions.csv`.
   2. Run `python src/plotting/produce_figures.py --data-dir data/ --out-dir docs/`  
   3. Output figures will be saved to `docs/` and can be embedded into the report.
+- Expected CSV columns: `temperature.csv` → `year, anomaly`; `rainfall.csv` → `year, rainfall_mm`; `emissions.csv` → `year, country, emissions`. Missing files are skipped.
+- Figures use the project style in `src/plotting/climateea.mplstyle`; colours and helpers (observed / model / forecast lines, temperature anomaly colormap) live in `src/plotting/style.py`. Import it from notebooks with `sys.path.append('src/plotting'); import style; style.use_style()`.
 
 ---
 
