@@ -18,3 +18,17 @@ def test_style_file_ships_with_package():
     assert style.STYLE_FILE.exists()
     cmap, norm = style.temp_cmap()
     assert cmap.N == len(style.TEMP_DIVERGING) == norm.Ncmap
+
+
+def test_unskilful_forecast_not_drawn(processed, trained, tmp_path, capsys):
+    import json
+    import shutil
+
+    models_dir, _ = trained
+    copy = tmp_path / "models"
+    shutil.copytree(models_dir, copy)
+    metrics = json.loads((copy / "metrics.json").read_text())
+    metrics["arima_rainfall"]["beats_persistence"] = False
+    (copy / "metrics.json").write_text(json.dumps(metrics))
+    figures.run(processed, copy, tmp_path / "out")
+    assert "rainfall: forecast not drawn" in capsys.readouterr().out

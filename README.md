@@ -69,8 +69,9 @@ pip install -e ".[notebooks]"     # or: pip install -r requirements.txt
 
 4. **Run the pipeline**
 ```bash
-bash run_analysis.sh              # with your raw data in data/raw/
-bash run_analysis.sh --sample     # demo on SYNTHETIC data, no downloads needed
+bash run_analysis.sh --download   # fetch real data (NASA POWER, Our World in Data), then run everything
+bash run_analysis.sh              # with your own raw data in data/raw/
+bash run_analysis.sh --sample     # demo on SYNTHETIC data, written to sample_output/ only
 ```
 
 This runs preprocessing → models → figures → notebooks. Figures land in `docs/`, forecasts and metrics in `models/`.
@@ -87,7 +88,7 @@ python -m climatemodelea.figures --data-dir data/ --models-dir models/ --out-dir
 
 ## Data
 
-Raw files go in `data/raw/` (not committed). `data/README.md` gives the expected columns for `temperature_raw.csv`, `rainfall_raw.csv` and `emissions_raw.csv`, the cleaning rules, and the outputs. Station anomalies are computed against the 1991–2020 normal and then averaged across stations.
+`bash run_analysis.sh --download` fetches monthly temperature and rainfall for five East African capitals from NASA POWER (gridded estimates, not station records) and national greenhouse-gas emissions from Our World in Data. Your own station data can replace them. Raw files go in `data/raw/` (not committed). `data/README.md` gives the expected columns for `temperature_raw.csv`, `rainfall_raw.csv` and `emissions_raw.csv`, the cleaning rules, and the outputs. Station anomalies are computed against the 1991–2020 normal and then averaged across stations.
 
 `--sample` writes **synthetic** data marked `synthetic` in its `source` column, and `data/metadata.json` records it. Use it only to test the code.
 
@@ -105,11 +106,26 @@ All scores go to `models/metrics.json`. A model that does not beat its baseline 
 
 ---
 
+## Current results (data downloaded 2026-12-12)
+
+From `run_analysis.sh --download`, covering 1991–2024 for Rwanda, Kenya, Uganda, Tanzania and Burundi. Full numbers are in `models/metrics.json` and the figures in `docs/`.
+
+| Finding | Value | Caveat |
+| --- | --- | --- |
+| Temperature trend (mean of 5 city anomalies) | +0.07 °C per decade | NASA POWER gridded data; published station-based estimates for East Africa are often higher, so check against station records before citing |
+| Warmest year in record | 2024 (+0.54 °C vs 1991–2020) | |
+| Rainfall trend | +6.2% per decade | Large year-to-year swings |
+| Total GHG emissions, 5 countries | 33 → 114 Mt CO₂e (1991 → 2024) | Excludes land use (LULUCF) |
+| Temperature ARIMA(0, 0, 0) + linear trend, holdout RMSE | 0.38 °C vs 0.44 persistence | Beats persistence |
+| Rainfall ARIMA(0, 1, 2) holdout RMSE | 283 mm vs 263 persistence | **Does not beat persistence: do not use its forecast** |
+| Emissions Random Forest, test years | R² 0.997, MAE 0.56 vs 0.68 naive | One-step-ahead only |
+
+---
+
 ## Reproducing figures and results
 
-1. Put the raw files in `data/raw/` (see `data/README.md`).
-2. Run `bash run_analysis.sh`.
-3. Figures are saved to `docs/` (`fig_temperature_anomaly.png`, `fig_temperature_stripes.png`, `fig_rainfall.png`, `fig_emissions.png`).
+1. Run `bash run_analysis.sh --download`, or put your own raw files in `data/raw/` (see `data/README.md`) and run `bash run_analysis.sh`.
+2. Figures are saved to `docs/` (`fig_temperature_anomaly.png`, `fig_temperature_stripes.png`, `fig_rainfall.png`, `fig_emissions.png`).
 
 Figures use `src/climatemodelea/climateea.mplstyle`. To use the same style in your own code:
 
@@ -135,7 +151,7 @@ CI runs the tests, the full pipeline on sample data, and a package build on ever
 
 If you use this repository or the associated dataset/models, please cite:
 
-Aime Serge (2025). *Computational Modeling and Environmental Data Analysis for Climate Change Assessment in East Africa*. GitHub repository: https://github.com/AimeSerge/ClimateModelEA
+Aime Serge (2025). *Computational Modeling and Environmental Data Analysis for Climate Change Assessment in East Africa*. GitHub repository: https://github.com/Aime-Serge/ClimateModelEA_Skeleton
 
 A CITATION.cff file is included for machine-readable citation metadata.
 

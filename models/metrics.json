@@ -1,0 +1,65 @@
+{
+  "arima_temperature": {
+    "target": "anomaly",
+    "order": [
+      0,
+      0,
+      0
+    ],
+    "holdout_years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "rmse": 0.3809597157471124,
+    "mae": 0.3691960769519621,
+    "persistence_rmse": 0.4434672479450991,
+    "beats_persistence": true
+  },
+  "arima_rainfall": {
+    "target": "rainfall_mm",
+    "order": [
+      0,
+      1,
+      2
+    ],
+    "holdout_years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "rmse": 283.29931036815617,
+    "mae": 175.20187924592975,
+    "persistence_rmse": 263.4667904689317,
+    "beats_persistence": false
+  },
+  "rf_emissions": {
+    "target": "log(emissions / previous year)",
+    "train_years": [
+      1993,
+      2019
+    ],
+    "test_years": [
+      2020,
+      2024
+    ],
+    "r2": 0.997492127081479,
+    "mae": 0.5618667198693889,
+    "naive_mae": 0.6827199999999998,
+    "beats_naive": true,
+    "feature_importance": {
+      "lag_growth": 0.5678,
+      "lag1": 0.2715,
+      "year": 0.1311,
+      "country_Tanzania": 0.0076,
+      "country_Kenya": 0.0066,
+      "country_Rwanda": 0.0061,
+      "country_Uganda": 0.0051,
+      "country_Burundi": 0.0042
+    }
+  }
+}

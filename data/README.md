@@ -10,7 +10,18 @@
 | `rainfall_raw.csv` | `date`, `station`, `country`, `rainfall_mm`, optional `source` | Monthly total rainfall, mm. |
 | `emissions_raw.csv` | `year`, `country`, `emissions`, optional `source` | Annual emissions, e.g. Mt CO₂e (set `--emissions-unit` for figures). |
 
-Typical sources: station records from national meteorological agencies (e.g. Meteo Rwanda), gridded products such as CHIRPS (rainfall) or ERA5 (temperature) sampled at station points, and emissions from the World Bank / UNFCCC. Fill the `source` column so it is carried into `metadata.json`.
+### Getting the data
+
+`bash run_analysis.sh --download` (or `python -m climatemodelea.download`) fetches:
+
+- **Temperature and rainfall:** [NASA POWER](https://power.larc.nasa.gov/) monthly point data at Kigali, Nairobi, Kampala, Dar es Salaam and Bujumbura. `T2M` gives the monthly mean 2 m temperature; `PRECTOTCORR` gives bias-corrected precipitation, converted from mm/day to monthly totals. These are **gridded reanalysis/satellite estimates (~0.5°)**, not rain-gauge or thermometer records.
+- **Emissions:** total greenhouse gases excluding land use (LULUCF), Mt CO₂e, from the [Our World in Data CO₂ dataset](https://github.com/owid/co2-data) (`total_ghg_excluding_lucf`). Use `--emissions worldbank` to use the World Bank WDI indicator `EN.GHG.ALL.MT.CE.AR5` instead.
+
+Station records from national meteorological agencies (e.g. Meteo Rwanda) are better for local trends. Drop them in with the same columns and fill the `source` column, which is carried into `metadata.json`.
+
+### Data committed in this repository
+
+`temperature.csv`, `rainfall.csv`, `emissions.csv` and `metadata.json` were produced by `run_analysis.sh --download` on 2026-12-12, covering 1991–2024 for the five cities and countries above. The raw files are not committed; rerun the download to recreate them. Sources update over time, so a later download can differ slightly.
 
 To try the pipeline without real data, `bash run_analysis.sh --sample` writes **synthetic** files here, marked `synthetic` in their `source` column. Never report results from them.
 

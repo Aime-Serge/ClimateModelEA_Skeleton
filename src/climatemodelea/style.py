@@ -27,6 +27,15 @@ BAND_ALPHA = 0.18
 
 # Categorical series (countries, stations), used in this order; past six, facet instead
 CATEGORICAL = ["#1d5b8f", "#c4612b", "#2c8a6b", "#a63d73", "#6e6119", "#4f4c80"]
+# Fixed country order so a country keeps its colour across figures
+COUNTRY_ORDER = ["Rwanda", "Kenya", "Uganda", "Tanzania", "Burundi", "Ethiopia"]
+
+
+def order_countries(names):
+    """Known East African countries in COUNTRY_ORDER, then any others alphabetically."""
+    names = set(names)
+    known = [c for c in COUNTRY_ORDER if c in names]
+    return known + sorted(names - set(known))
 
 # Temperature anomaly: 7 fixed classes against the 1991-2020 baseline (degrees C)
 TEMP_DIVERGING = ["#2a4f7a", "#5b86b3", "#a9c4dc", "#f2efe6", "#f0b98d", "#d9733f", "#9c3317"]
