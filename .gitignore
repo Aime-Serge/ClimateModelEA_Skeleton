@@ -7,3 +7,10 @@ venv/
 data/raw/
 data/large/
 models/*.pkl
+
+# Generated
+notebooks/*_executed.ipynb
+dist/
+build/
+*.egg-info/
+.pytest_cache/

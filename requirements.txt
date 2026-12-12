@@ -1,11 +1,12 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-statsmodels
+# Runtime and notebook dependencies. Equivalent: pip install -e ".[notebooks]"
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+scikit-learn>=1.3
+statsmodels>=0.14
+joblib>=1.3
+seaborn>=0.12
 jupyter
-notebook
-qrcode
-pillow
-joblib
+nbconvert>=7
+ipykernel
+pytest>=7

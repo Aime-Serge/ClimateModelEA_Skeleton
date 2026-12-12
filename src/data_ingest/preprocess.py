@@ -1,9 +1,14 @@
-﻿# preprocess.py
-# Placeholder script for data preprocessing
-# Replace this with your actual preprocessing code
+"""Kept for older commands; the code lives in climatemodelea.preprocess.
 
-import os
+Same as: python -m climatemodelea.preprocess [options]
+"""
 
-print('Running data preprocessing...')
-# Example: ensure data folder exists
-os.makedirs('data', exist_ok=True)
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # works without pip install
+
+from climatemodelea.preprocess import main  # noqa: E402
+
+if __name__ == "__main__":
+    main()

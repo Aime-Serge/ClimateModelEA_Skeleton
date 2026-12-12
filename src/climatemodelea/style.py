@@ -49,17 +49,29 @@ def temp_cmap():
 
 def plot_series(ax, x, observed, fitted=None, forecast_x=None, forecast=None, lower=None, upper=None):
     """Draw observed (solid ink), fitted (solid blue) and forecast (dashed ochre, shaded interval) lines."""
-    if lower is not None and upper is not None and forecast_x is not None:
-        ax.fill_between(forecast_x, lower, upper, color=FORECAST, alpha=BAND_ALPHA, linewidth=0, label="95% interval")
     ax.plot(x, observed, color=OBSERVED, label="Observed")
     if fitted is not None:
         ax.plot(x, fitted, color=MODEL, label="Model fit")
+    if lower is not None and upper is not None and forecast_x is not None:
+        ax.fill_between(forecast_x, lower, upper, color=FORECAST, alpha=BAND_ALPHA, linewidth=0, label="95% interval")
     if forecast is not None and forecast_x is not None:
         ax.plot(forecast_x, forecast, color=FORECAST, linestyle=FORECAST_DASH, label="Forecast")
         ax.axvline(forecast_x[0], color=INK_MUTED, linewidth=0.8, linestyle=(0, (2, 3)))
     if fitted is not None or forecast is not None:
-        ax.legend(loc="upper left", ncol=4, bbox_to_anchor=(0, 1.13))
+        legend(ax)
     return ax
+
+
+LEGEND_ORDER = ["Observed", "Model fit", "Forecast", "95% interval"]
+
+
+def legend(ax, ncol=4):
+    """One-row legend above the plot, series in the design system's order."""
+    handles, labels = ax.get_legend_handles_labels()
+    rank = {name: i for i, name in enumerate(LEGEND_ORDER)}
+    pairs = sorted(zip(handles, labels), key=lambda hl: rank.get(hl[1], len(rank)))
+    ax.legend([h for h, _ in pairs], [lab for _, lab in pairs], loc="upper left", ncol=ncol,
+              bbox_to_anchor=(0, 1.13))
 
 
 def annotate(ax, text, xy):

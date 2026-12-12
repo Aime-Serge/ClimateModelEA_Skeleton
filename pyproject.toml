@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "climatemodelea"
+dynamic = ["version"]
+description = "Computational modeling and environmental data analysis for climate change assessment in East Africa"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Aime Serge UKOBIZABA" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.3",
+    "statsmodels>=0.14",
+    "joblib>=1.3",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "nbconvert", "ipykernel", "seaborn"]
+dev = ["pytest>=7", "nbformat", "nbconvert", "ipykernel", "build"]
+
+[project.scripts]
+climatemodelea-sample-data = "climatemodelea.sample_data:main"
+climatemodelea-preprocess = "climatemodelea.preprocess:main"
+climatemodelea-train = "climatemodelea.models:main"
+climatemodelea-figures = "climatemodelea.figures:main"
+
+[project.urls]
+Repository = "https://github.com/Aime-Serge/ClimateModelEA_Skeleton"
+
+[tool.setuptools.dynamic]
+version = { attr = "climatemodelea.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["climatemodelea*"]
+
+[tool.setuptools.package-data]
+climatemodelea = ["climateea.mplstyle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::FutureWarning", "ignore::UserWarning:statsmodels"]

@@ -1,7 +1,9 @@
 # Notebooks
 
-This folder contains interactive Jupyter notebooks used for EDA and modeling. Key notebooks:
+Run `bash run_analysis.sh` (or `--sample`) first, so `data/` and `models/` hold outputs to read.
 
-- `EDA.ipynb` — exploratory data analysis and visualization
-- `Modeling.ipynb` — model training and evaluation
-- `Results.ipynb` — final figure assembly and summary statistics
+- `EDA.ipynb`: exploratory analysis of temperature, rainfall and emissions.
+- `Modeling.ipynb`: trains the models and checks them against naive baselines.
+- `Results.ipynb`: builds the figures in `docs/` and a summary table.
+
+The notebooks work when Jupyter is started from the repo root or from `notebooks/`. Executed copies (`*_executed.ipynb`) are git-ignored.
