@@ -1,0 +1,33 @@
+# ClimateModelEA matplotlib style — mirrors tokens.json (light theme).
+# Usage: plt.style.use("climateea.mplstyle")
+font.family: sans-serif
+font.sans-serif: Source Sans 3, Segoe UI, DejaVu Sans
+font.size: 10
+axes.titlesize: 12
+axes.titleweight: bold
+axes.titlelocation: left
+axes.titlepad: 26
+axes.labelsize: 10
+axes.labelcolor: 545b61
+axes.edgecolor: 8a8476
+axes.linewidth: 0.8
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.grid.axis: y
+axes.facecolor: ffffff
+axes.prop_cycle: cycler('color', ['1d5b8f', 'c4612b', '2c8a6b', 'a63d73', '6e6119', '4f4c80'])
+grid.color: d9d4c7
+grid.linewidth: 0.6
+xtick.color: 545b61
+ytick.color: 545b61
+xtick.labelsize: 9
+ytick.labelsize: 9
+text.color: 1b2024
+lines.linewidth: 1.5
+legend.frameon: False
+legend.fontsize: 9
+figure.facecolor: ffffff
+figure.dpi: 150
+savefig.dpi: 300
+savefig.bbox: tight

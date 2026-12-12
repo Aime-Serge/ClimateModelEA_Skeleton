@@ -4,7 +4,7 @@ Thanks for your interest in contributing! We welcome improvements, bug fixes, do
 Please follow these guidelines:
 
 1. Fork the repository and create a branch for your changes.
-2. Write tests for any non-trivial changes if applicable.
+2. Install with `pip install -e ".[dev]"`, add tests under `tests/` for non-trivial changes, and run `pytest` before opening a PR.
 3. Follow PEP8 code conventions for Python code.
 4. Open a Pull Request with a clear description of changes and link to any relevant issue.
 5. Maintain clear commit messages.

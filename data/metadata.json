@@ -1,0 +1,43 @@
+{
+  "cleaning": {
+    "temperature": {
+      "rows_in": 2040,
+      "out_of_range": 0,
+      "rows_kept": 2040,
+      "interpolated": 0,
+      "station_years_dropped": 0
+    },
+    "rainfall": {
+      "rows_in": 2040,
+      "out_of_range": 0,
+      "rows_kept": 2040,
+      "interpolated": 0,
+      "station_years_dropped": 0
+    },
+    "emissions": {
+      "rows_in": 170,
+      "rows_kept": 170
+    }
+  },
+  "temperature_baseline": {
+    "start": 1991,
+    "end": 2020,
+    "stations": 5
+  },
+  "sources": {
+    "temperature": [
+      "NASA POWER T2M"
+    ],
+    "rainfall": [
+      "NASA POWER PRECTOTCORR"
+    ],
+    "emissions": [
+      "Our World in Data total_ghg_excluding_lucf"
+    ]
+  },
+  "rainfall_baseline": {
+    "start": 1991,
+    "end": 2020,
+    "stations": 5
+  }
+}
